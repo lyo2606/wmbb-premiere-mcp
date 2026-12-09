@@ -3,6 +3,7 @@ export default {
   testEnvironment: 'node',
   roots: ['<rootDir>/src'],
   testMatch: ['**/__tests__/**/*.test.ts', '**/?(*.)+(spec|test).ts'],
+  testPathIgnorePatterns: ['/node_modules/', '/__stubs__/'],
   transform: {
     '^.+\\.ts$': ['ts-jest', {
       useESM: true,
@@ -16,6 +17,9 @@ export default {
   coverageDirectory: 'coverage',
   coverageReporters: ['text', 'lcov', 'html'],
   moduleNameMapper: {
+    // packageRoot.ts is the one module that uses import.meta, which the CJS
+    // test transform cannot parse. Swap in a __dirname-based stub.
+    '^(\\.{1,2}/)*(utils/)?packageRoot(\\.js)?$': '<rootDir>/src/__tests__/__stubs__/packageRoot.ts',
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
   extensionsToTreatAsEsm: ['.ts'],

@@ -1,11 +1,9 @@
 /**
  * Silence-gap detection over a word-level transcript.
  *
- * Split out of speechAnalysis.ts so it can be unit tested. That module pulls in
- * whisperRunner, which uses `import.meta` and therefore cannot be parsed by the
- * CJS test transform — importing it from a test takes the whole suite down. This
- * file depends on the transcript SHAPE only, and a type-only import is erased at
- * compile time, so nothing is loaded at runtime.
+ * Split out of speechAnalysis.ts so it can be unit tested without the Whisper
+ * runner. This file depends on the transcript SHAPE only, and a type-only import
+ * is erased at compile time, so nothing is loaded at runtime.
  */
 
 import type { WhisperSegment, WhisperWord } from './whisperRunner.js';

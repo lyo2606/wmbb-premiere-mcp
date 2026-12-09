@@ -14,13 +14,9 @@ import { spawn } from 'child_process';
 import { existsSync, statSync, readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'fs';
 import { createHash } from 'crypto';
 import { tmpdir } from 'os';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import { join } from 'path';
+import { PACKAGE_ROOT } from './packageRoot.js';
 
-// Not named __dirname: ts-jest compiles this module to CJS, where __dirname is
-// already defined, and redeclaring it throws SyntaxError at load time — which
-// silently took down every test suite that imported this file, directly or not.
-const moduleDir = dirname(fileURLToPath(import.meta.url));
 const PYTHON_BIN = process.env.PYTHON_PATH || 'python3';
 
 /** Whisper is the slowest step in the toolchain by a wide margin. Give it a
@@ -105,7 +101,7 @@ export interface Transcription {
 }
 
 function scriptPath(): string {
-  return join(moduleDir, '..', '..', 'scripts', 'whisper_transcribe.py');
+  return join(PACKAGE_ROOT, 'scripts', 'whisper_transcribe.py');
 }
 
 /**
