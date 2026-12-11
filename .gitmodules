@@ -1,0 +1,3 @@
+[submodule "external/earshot"]
+	path = external/earshot
+	url = https://github.com/Leonxlnx/earshot.git

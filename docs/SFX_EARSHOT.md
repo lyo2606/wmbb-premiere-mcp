@@ -2,9 +2,9 @@
 
 컷에 맞춰 효과음(우시·클릭·팝·히트 등)을 코드로 렌더하고, 내 효과음 폴더를 정리할 때 쓰는 보조 도구다.
 이 서버의 일부가 아니라 별도 프로젝트 **[Leonxlnx/earshot](https://github.com/Leonxlnx/earshot)** 을 클로드 코드에 MCP로 붙여 쓴다.
-earshot 코드는 이 저장소에 넣지 않는다. 명령과 옵션의 정확한 내용은 upstream 문서가 기준이다.
+earshot은 이 저장소에 **git 서브모듈**(`external/earshot`, `v1.0.0` 고정)로 연결돼 있다. 코드를 복사해 넣지 않고 upstream 커밋을 가리키기만 한다. 명령과 옵션의 정확한 내용은 서브모듈 안의 upstream 문서가 기준이다: [`docs/SFX.md`](../external/earshot/docs/SFX.md)(효과음 뱅크·sfx·kit), [`docs/LIMITS.md`](../external/earshot/docs/LIMITS.md)(판정 한계).
 
-> 이 문서는 earshot **0.4.0** 기준으로 적었다 (2026-12). 버전이 바뀌면 `earshot doctor` 와 upstream 문서를 먼저 확인한다.
+> 이 문서의 설명은 earshot 0.4 문서를 바탕으로 적었고, 서브모듈은 그 뒤 버전인 1.0.0에 고정했다. 버전이 바뀌면 `earshot doctor` 와 위 문서를 먼저 확인한다.
 
 ## earshot이 하는 일
 
@@ -23,7 +23,33 @@ earshot 코드는 이 저장소에 넣지 않는다. 명령과 옵션의 정확�
 
 ## 설치 (macOS)
 
-이미 설치한 위치 기준: `~/Documents/GitHub/earshot`.
+### 방법 A: 이 저장소의 서브모듈로 (권장)
+
+```bash
+# 이 저장소를 새로 받을 때
+git clone --recurse-submodules https://github.com/lyo2606/wmbb-premiere-mcp.git
+
+# 이미 받아 둔 저장소라면
+cd wmbb-premiere-mcp
+git submodule update --init external/earshot
+
+cd external/earshot
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[listen]" imageio-ffmpeg     # listen extra = 내 오디오 파일 분석용, ffmpeg는 imageio-ffmpeg로
+earshot doctor                                 # 버전과 뱅크 개수 확인
+```
+
+서브모듈 버전 올리기 (upstream 새 릴리스가 나왔을 때):
+
+```bash
+cd external/earshot && git fetch --tags && git checkout v<새 버전> && cd ../..
+git add external/earshot && git commit -m "chore: bump earshot to v<새 버전>"
+```
+
+`.venv`는 서브모듈 안에 생기지만 earshot 쪽 `.gitignore`가 무시하므로 이 저장소 커밋에 섞이지 않는다.
+
+### 방법 B: 따로 클론 (지금 맥에 설치된 방식)
 
 ```bash
 cd ~/Documents/GitHub
@@ -31,9 +57,11 @@ git clone https://github.com/Leonxlnx/earshot.git
 cd earshot
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[listen]" imageio-ffmpeg     # listen extra = 내 오디오 파일 분석용, ffmpeg는 imageio-ffmpeg로
-earshot doctor                                 # 버전과 뱅크 개수 확인
+pip install -e ".[listen]" imageio-ffmpeg
+earshot doctor
 ```
+
+이 문서의 나머지 경로는 방법 B(`~/Documents/GitHub/earshot`) 기준이다. 방법 A로 설치했다면 그 경로를 `<wmbb-premiere-mcp 경로>/external/earshot` 으로 바꿔 읽는다.
 
 ### 클로드 코드에 MCP로 등록
 
@@ -174,4 +202,4 @@ earshot이 주는 건 **측정값**이지 취향이 아니다. 판정을 그대�
 
 ## 참고
 
-- upstream: https://github.com/Leonxlnx/earshot (README의 *Sound for films* 절과 *What earshot can and cannot judge* 문서에 bank, `earshot sfx`, `earshot kit`, presets, mix keys, Python/MCP 사용법과 판정 한계가 있다)
+- upstream: https://github.com/Leonxlnx/earshot (서브모듈 `external/earshot`, README의 *Sound for films* 절과 *What earshot can and cannot judge* 문서에 bank, `earshot sfx`, `earshot kit`, presets, mix keys, Python/MCP 사용법과 판정 한계가 있다)
