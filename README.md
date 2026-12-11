@@ -376,6 +376,7 @@ npm run setup:doctor
 - **[docs/INSTALL.md](docs/INSTALL.md)** 수동 설치, Windows, npx 실행, 문제 해결
 - **[skills/README.md](skills/README.md)** 스킬 3개의 설치와 편집 규칙
 - **[docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)** 확인된 한계와 고친 결함
+- **[docs/SFX_EARSHOT.md](docs/SFX_EARSHOT.md)** 컷에 맞춘 효과음 렌더·내 효과음 폴더 정리 (earshot MCP 연동)
 - **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)** 서버를 고치고 검사를 돌리는 방법
 
 ---
